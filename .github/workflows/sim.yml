@@ -1,0 +1,31 @@
+name: NanoCore16 Assembler & RTL Simulation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  assemble-and-simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Test Python Assembler
+        run: |
+          python3 toolchain/assembler.py asm/add.asm program.hex
+          python3 toolchain/assembler.py asm/arith_logic_test.asm /tmp/arith_logic_test.hex
+          test -s program.hex
+          test -s /tmp/arith_logic_test.hex
+      - name: Run NanoCore16 Full-Core & Unit Simulations
+        run: |
+          iverilog -o top_sim.vvp src/*.v sim/tb_nanocore16_os.v
+          vvp top_sim.vvp
+          iverilog -o alu_sim.vvp src/alu.v sim/alu_tb.v
+          vvp alu_sim.vvp
+          iverilog -o pc_sim.vvp src/program_counter.v sim/tb_program_counter.v
+          vvp pc_sim.vvp

@@ -1,0 +1,15 @@
+simv
+simv.daidir/
+*.vvp
+a.out
+*.vcd
+*.fsdb
+*.log
+*.out
+*.conf
+*.rc
+*.key
+verdiLog/
+vfastLog/
+csrc/
+__pycache__/

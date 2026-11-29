@@ -5,7 +5,7 @@ module instruction_memory (
 reg [15:0] mem [0:255] ;
 
 initial begin
-	$readmemh ("/home/user21/user_sur/projects/NanoCore16_MP/program.hex",mem);
+	$readmemh ("program.hex", mem);
 end
 //assign instr = mem[addr[7:0]];
 always @(*) begin
